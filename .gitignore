@@ -5,3 +5,5 @@ source/*.otf
 __pycache__/
 *.pyc
 *.pyo
+
+.venv

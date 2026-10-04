@@ -38,7 +38,7 @@ bake.py — 把矢量字体烘成位图字形表，供 iced-pomelo-winit 在嵌�
 
 # 烘培（子集化之后、或字号变更时需要重烘）
 
-    python3 bake.py                        # 默认字号：14、15、18 px
+    python3 bake.py                        # 默认字号：18、20、24 px
     python3 bake.py --sizes 14 15 18 21   # 指定字号
 
 字号清单要和设备端实际用到的字号一致：多烘只浪费 flash，少烘只是让那些字号退回在线绘制
@@ -101,7 +101,7 @@ OUTPUT = ROOT / "dist"
 #     按需在线绘制：一屏不过几十个新字形，几十毫秒一次，之后进缓存。
 #
 # 以后要加档位，先量体积（每字节约 0.93×字号² 字节）再决定烘哪几档。
-SIZES = [14, 15, 18]
+SIZES = [18, 20, 24]
 
 MAGIC = b"PGLY"
 VERSION = 1
@@ -284,10 +284,8 @@ def write_manifest(args, chars: list[str], manifest: list, source: bytes) -> Non
         "",
     ]
 
-    (args.output / "MANIFEST.md").write_text("
-".join(lines), encoding="utf-8")
-    print(f"
-写入 {args.output / 'MANIFEST.md'}")
+    (args.output / "MANIFEST.md").write_text("\n".join(lines), encoding="utf-8")
+    print(f"\n写入 {args.output / 'MANIFEST.md'}")
 
 
 def main() -> int:
@@ -304,13 +302,13 @@ def main() -> int:
     if not args.source.exists():
         print(f"[!] 缺少运行时字体：{args.source}")
         print("    先子集化源字体（需要 fontTools）：")
-        print("      pyftsubset source/source-han-sans-sc-regular.otf \")
-        print("        --text-file=source/charset-common.txt \")
-        print("        --drop-tables+=DSIG \")
+        print("      pyftsubset source/source-han-sans-sc-regular.otf \\")
+        print("        --text-file=source/charset-common.txt \\")
+        print("        --drop-tables+=DSIG \\")
         print("        --output-file=dist/SourceHanSansSC-Regular-Subset.otf")
         print()
         print("    或先下载源字体：")
-        print("      curl -sSL -o source/source-han-sans-sc-regular.otf \")
+        print("      curl -sSL -o source/source-han-sans-sc-regular.otf \\")
         print("        https://github.com/adobe-fonts/source-han-sans/raw/release/OTF/SimplifiedChinese/SourceHanSansSC-Regular.otf")
         return 1
 
