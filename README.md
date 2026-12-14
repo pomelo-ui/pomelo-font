@@ -86,7 +86,7 @@ python3 bake.py --sizes 14 15 18 21  # 添加 21 px
 
 思源黑体以 **SIL Open Font License 1.1** 发布，全文见 `OFL.txt`。OFL 允许子集、内嵌与再分发，因此 `dist/SourceHanSansSC-Regular-Subset.otf` 可以随系统一起发布。
 
-`bake.py` 及本仓库的其余代码以 **GPL-3.0-only** 发布，见 `LICENSE`。
+`bake.py` 及本仓库的其余代码以 **Apache-2.0** 发布，见 `LICENSE`。
 
 ## 在 pomelo-os 中的使用
 
